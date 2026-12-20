@@ -34,9 +34,9 @@ function fmt(tz: string): string {
 }
 
 export function renderTimeOverlap(el: HTMLElement): void {
-  const myTz = el.dataset.tz || 'Asia/Hong_Kong'
-  const myStart = Number(el.dataset.mystart ?? 10)
-  const myEnd = Number(el.dataset.myend ?? 2)
+  const myTz = el.dataset.tz || 'UTC'
+  const myStart = Number(el.dataset.mystart ?? 9)
+  const myEnd = Number(el.dataset.myend ?? 17)
   const youTz = new Intl.DateTimeFormat().resolvedOptions().timeZone
   const youCity = youTz.split('/').pop()?.replace(/_/g, ' ') ?? 'your time'
 
@@ -82,5 +82,5 @@ export function renderTimeOverlap(el: HTMLElement): void {
   }
   const where = el.querySelector('.where')
   if (where)
-    where.textContent = `You're in ${youCity}, I'm in ${el.dataset.mylabel || 'Hong Kong'}.`
+    where.textContent = `You're in ${youCity}, I'm in ${el.dataset.mylabel || 'UTC'}.`
 }

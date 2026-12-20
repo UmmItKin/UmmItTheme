@@ -41,9 +41,9 @@ function getOgPath() {
 const ogImage = getOgPath()
 const shareUrl = new URL(Astro.url.pathname, Astro.site).href
 
-const isMd = post.filePath?.endsWith('.md')
-const githubUrl = isMd ? `https://github.com/example/your-site/blob/master/${post.filePath}` : undefined
-const rawUrl = isMd ? `https://raw.githubusercontent.com/example/your-site/master/${post.filePath}` : undefined
+const isMd = post.filePath?.endsWith('.md') && siteConfig.repo
+const githubUrl = isMd ? `https://github.com/${siteConfig.repo}/blob/master/${post.filePath}` : undefined
+const rawUrl = isMd ? `https://raw.githubusercontent.com/${siteConfig.repo}/master/${post.filePath}` : undefined
 
 function getDate(dateStr: string) {
   return new Date(dateStr).toISOString()

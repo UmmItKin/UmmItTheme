@@ -35,10 +35,10 @@ Use `bun run build`, not `bun build`, which runs Bun's own bundler.
 ## Make it yours
 
 1. Edit `src/config/`: `site.ts` (name, nav, social links, email), `profile.ts` (homepage bio and badges), then `friends`, `gear`, `links`, `projects`, `skills`, `competitions`, `conferences`, `certs`, `sponsor` and `stacks`.
-2. Set `site` in `astro.config.ts` and the `example/your-site` repo path in `src/components/Footer.astro` and `src/components/PostLayout.astro`.
+2. Set `site` in `astro.config.ts`, and `repo` (`owner/name`) in `src/config/site.ts` to show the Source link, the build stamp and the AI copy link. Set your timezone and hours in `src/components/TimeOverlap.astro`.
 3. Replace `public/avatar.png`, the favicons and the `BIO` text in `src/utils/og-image.ts`.
 4. Replace the demo posts in `src/content/`. The pages `/posts-props` and `/md-style` document every frontmatter field and Markdown element.
-5. Turn homepage sections on or off in `src/config/features.ts`.
+5. Turn homepage sections on or off in `src/config/features.ts`. The GitHub contribution graph is off until `github` in `src/config/site.ts` is your username.
 6. Every icon used in `src/config/` must be listed in the `safelist` of `uno.config.ts`, or it renders nothing.
 
 ## Optional features

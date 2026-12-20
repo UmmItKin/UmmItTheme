@@ -9,7 +9,7 @@ import sharp from 'sharp'
 import { siteConfig } from '@/config'
 import { getPosts } from '@/utils/posts'
 
-const BIO = 'HKer, InfoSec enthusiast currently into Computer Forensics, Wireless Attack, Web Security, GNU/Linux, and Open source. Also hunting CVEs :D'
+const BIO = 'A short line about you. Edit BIO in src/utils/og-image.ts.'
 
 export async function generateOgImage(section: string, title: string) {
   const fontPath = join(process.cwd(), 'public', 'fonts')

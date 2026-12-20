@@ -3,6 +3,8 @@ import type { NavLink, SocialLink } from '@/types'
 export const siteConfig = {
   author: 'Your Name',
   github: 'example',
+  // owner/name of the GitHub repo. Leave empty to hide the Source link, the build stamp and the AI copy link.
+  repo: '',
   title: 'UmmItTheme',
   subtitle: 'A minimal portfolio and blog theme for Astro',
   description: 'A portfolio and blog theme built on Astro, Vue and UnoCSS.',

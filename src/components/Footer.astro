@@ -9,7 +9,7 @@ let buildCommit = 'unknown'
 try {
   buildCommit = execSync('git rev-parse HEAD').toString().trim()
 } catch {}
-const repoApi = 'https://api.github.com/repos/example/your-site/commits/master'
+const repoApi = `https://api.github.com/repos/${siteConfig.repo}/commits/master`
 ---
 
 <footer class="w-full mt-18 pt-6 pb-8 max-w-3xl text-sm flex flex-col gap-4 border-main border-t !border-op-50 text-white">
@@ -41,12 +41,12 @@ const repoApi = 'https://api.github.com/repos/example/your-site/commits/master'
   <div class="op-50 text-xs font-mono">
     Running for <span id="site-uptime">...</span>
   </div>
-  {buildCommit !== 'unknown' && (
+  {siteConfig.repo && buildCommit !== 'unknown' && (
     <div class="op-50 text-xs font-mono flex items-center gap-1.5" data-build={buildCommit} data-api={repoApi}>
       <span>Build</span>
       <a
         class="nav-link"
-        href={`https://github.com/example/your-site/commit/${buildCommit}`}
+        href={`https://github.com/${siteConfig.repo}/commit/${buildCommit}`}
         target="_blank"
         rel="noopener noreferrer"
       >
