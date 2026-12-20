@@ -1,7 +1,7 @@
 import type { APIContext } from 'astro'
 
 export function GET(context: APIContext) {
-  const siteUrl = context.site?.href ?? 'https://example.com/'
+  const siteUrl = context.site?.href ?? 'https://ummit-theme.vercel.app/'
   const robots = `
 User-agent: *
 Allow: /

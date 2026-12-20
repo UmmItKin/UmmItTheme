@@ -5,7 +5,7 @@ import { getPosts } from '@/utils/posts'
 
 export async function GET(context: APIContext) {
   const posts = await getPosts()
-  const siteUrl = context.site?.href ?? 'https://example.com/'
+  const siteUrl = context.site?.href ?? 'https://ummit-theme.vercel.app/'
 
   return rss({
     title: siteConfig.title,

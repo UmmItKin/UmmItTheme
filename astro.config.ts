@@ -9,7 +9,7 @@ import UnoCSS from 'unocss/astro'
 EventEmitter.defaultMaxListeners = 30
 
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://ummit-theme.vercel.app',
   vite: {
     build: {
       rollupOptions: {
