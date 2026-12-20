@@ -1,7 +1,5 @@
 import type { CertEntry } from '@/types'
 
-export const credlyProfile = 'https://www.credly.com/'
-
 export const certs: CertEntry[] = [
   {
     title: 'Example Certification',
