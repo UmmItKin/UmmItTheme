@@ -207,11 +207,11 @@ password: 'a-long-unique-passphrase'
 
 ### Stale site notice
 
-Everything is in `config.yaml`: turn it on, set the number of days, and change the title, the message and the button text. A blank line in the message starts a new paragraph. Set `preview: true` to see the popup right away. The key keeps its old name, `deadManSwitch`, so existing configs still work.
+Everything is in `config.yaml`: turn it on, set the number of days, and change the title, the message and the button text. A blank line in the message starts a new paragraph. Set `preview: true` to see the popup right away. The settings live under the `staleNotice` key.
 
 ```yaml
 # config.yaml
-deadManSwitch:
+staleNotice:
   enabled: true
   preview: false # true shows the popup now, ignoring the day threshold
   days: 50 # show the notice after this many days without a rebuild

@@ -7,6 +7,10 @@
 
 A dark-only portfolio and blog theme for Astro 7, with CTF writeups, encrypted posts and generated Open Graph images. It is a fork of [astro-theme-vitesse](https://github.com/kieranwv/astro-theme-vitesse) and the starting point of [ummit.dev](https://ummit.dev).
 
+## Demo
+
+[ummit-theme.vercel.app](https://ummit-theme.vercel.app)
+
 ## Guide
 
 Setup, configuration and optional features are in the [UmmItTheme Guide](https://ummit-theme.vercel.app/posts/guide). The same post lives in this repo at `src/content/blog/guide/index.md`.

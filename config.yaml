@@ -2,9 +2,8 @@
 # In `bun dev` changes hot-reload. A production build must be rebuilt to apply.
 
 # Stale site notice — a popup saying the website has not been updated, shown when
-# the site has not been rebuilt for `days` days. The key keeps its old name,
-# `deadManSwitch`, so existing configs still work.
-deadManSwitch:
+# the site has not been rebuilt for `days` days.
+staleNotice:
   enabled: false # turn the whole feature on or off
   preview: false # force the notice to show now, ignoring the day threshold
   days: 50 # show once the site has not been rebuilt for this many days

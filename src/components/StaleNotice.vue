@@ -21,7 +21,7 @@ const isVisible = ref(false)
 const isLocked = useScrollLock(typeof document !== 'undefined'
   ? document.body
   : null)
-const dismissedAt = useStorage('dead-man-dismissed', 0)
+const dismissedAt = useStorage('stale-notice-dismissed', 0)
 
 onMounted(() => {
   if (props.preview) {
