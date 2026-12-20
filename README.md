@@ -9,7 +9,7 @@ A dark-only portfolio and blog theme for Astro 7, with CTF writeups, encrypted p
 
 ## Guide
 
-Setup, configuration and optional features are in [docs/guide.md](./docs/guide.md).
+Setup, configuration and optional features are in the [UmmItTheme Guide](https://ummit-theme.vercel.app/posts/guide). The same post lives in this repo at `src/content/blog/guide/index.md`.
 
 ## License
 
