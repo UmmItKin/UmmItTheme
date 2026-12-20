@@ -1,0 +1,12 @@
+---
+import PostLayout, { createPostPaths } from '@/components/PostLayout.astro'
+import type { CollectionPosts } from '@/types'
+
+export const getStaticPaths = () => createPostPaths('infosec')
+
+type Props = { post: CollectionPosts }
+
+const { post } = Astro.props
+---
+
+<PostLayout post={post} />

@@ -1,0 +1,70 @@
+{
+  "name": "ummit-theme",
+  "type": "module",
+  "version": "1.14.0",
+  "description": "A portfolio and blog theme for Astro with CTF writeups, encrypted posts and generated OG images. Forked from Vitesse.",
+  "author": "UmmIt Kin",
+  "license": "MIT",
+  "keywords": [
+    "astro",
+    "blog",
+    "starter",
+    "template",
+    "portfolio",
+    "vue",
+    "unocss",
+    "mdx",
+    "rss",
+    "astro-theme"
+  ],
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "prepare": "simple-git-hooks",
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "release": "bumpp"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.2",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/vue": "^7.1.2",
+    "@unocss/astro": "^66.12.0",
+    "@unocss/reset": "^66.12.0",
+    "astro": "^7.4.5",
+    "chart.js": "^4.6.1",
+    "h3": "2.0.8",
+    "nprogress": "^0.2.0",
+    "satori": "^0.63.2",
+    "satori-html": "^0.3.2",
+    "sharp": "^0.35.5",
+    "unocss": "^66.12.0",
+    "vue": "^3.5.44",
+    "vue-chartjs": "^5.3.4",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^10.0.0",
+    "@iconify/json": "^2.2.553",
+    "@types/nprogress": "^0.2.3",
+    "@vueuse/core": "^15.0.0",
+    "bumpp": "^12.3.0",
+    "eslint": "^10.14.0",
+    "eslint-plugin-astro": "^3.2.1",
+    "eslint-plugin-format": "^2.0.1",
+    "lint-staged": "^17.6.0",
+    "prettier-plugin-astro": "^1.1.2",
+    "simple-git-hooks": "^2.14.0"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "bun lint-staged && bun run lint && bun run build"
+  },
+  "lint-staged": {
+    "*.{js,ts,mjs,cjs,vue,astro,md,mdx,yml,yaml}": "eslint --fix"
+  }
+}

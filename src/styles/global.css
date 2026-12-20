@@ -1,0 +1,48 @@
+.astro-code {
+  background-color: #161b22 !important;
+}
+
+html {
+  color-scheme: dark;
+}
+
+#nprogress {
+  pointer-events: none;
+}
+
+#nprogress .bar {
+  background: #888;
+  opacity: 0.75;
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+}
+
+img {
+  --at-apply: rd-1.5;
+}
+
+article {
+  --at-apply: sm: min-h-38 min-h-28;
+}
+
+.prose-link i {
+  --at-apply: text-sm mr-1;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 2147483646;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+}

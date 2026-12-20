@@ -1,0 +1,77 @@
+---
+import { views } from '@/config/views'
+import { docRefs } from '@/utils/views'
+
+interface Props {
+  slug: string
+}
+
+const { slug } = Astro.props
+const { docPath, docUrl, commitUrl } = docRefs('views', slug)
+---
+
+{views.enabled && (
+  <span class="view-counter" data-doc-path={docPath} data-doc-url={docUrl} data-commit-url={commitUrl}>
+    <span class="view-count tabular-nums" />
+  </span>
+)}
+
+<style>
+  .view-counter {
+    font-weight: 600;
+    font-size: 0.875rem;
+    opacity: 0;
+    filter: blur(4px);
+    transition:
+      opacity 0.4s ease,
+      filter 0.4s ease;
+  }
+
+  .view-counter.is-loaded {
+    opacity: 0.6;
+    filter: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .view-counter {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { fetchViews } from '@/utils/views'
+
+  function show(el: Element, n: number) {
+    let label = 'views'
+    if (n === 1) {
+      label = 'view'
+    }
+    el.textContent = `${n.toLocaleString()} ${label}`
+  }
+
+  async function countView(el: HTMLElement) {
+    const { docPath, docUrl, commitUrl } = el.dataset
+    const out = el.querySelector('.view-count')
+    if (!docPath || !docUrl || !commitUrl || !out) {
+      return
+    }
+    const n = await fetchViews(commitUrl, docUrl, docPath)
+    if (n !== null) {
+      show(out, n)
+      requestAnimationFrame(() => el.classList.add('is-loaded'))
+    }
+  }
+  // Next frame, so the blurred state paints before the transition runs.
+
+  function initViewCounter() {
+    document.querySelectorAll('.view-counter').forEach((el) => {
+      if (el instanceof HTMLElement && !el.dataset.bound) {
+        el.dataset.bound = '1'
+        countView(el)
+      }
+    })
+  }
+  initViewCounter()
+  document.addEventListener('astro:page-load', initViewCounter)
+</script>

@@ -1,0 +1,89 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { siteConfig } from '@/config'
+import { links, linksTagline } from '@/config/links'
+
+const ogImage = { src: '/og/links.png', alt: 'Links' }
+
+const domain = new URL(Astro.site ?? 'https://example.com').hostname
+---
+
+<BaseLayout title="Links" description="All my links in one place." image={ogImage}>
+  <div class="flex flex-col items-center justify-center min-h-70vh py-12">
+    <div class="mb-5">
+      <img
+        src={siteConfig.avatar}
+        alt={siteConfig.author}
+        width="128"
+        height="128"
+        class="avatar-blur w-28 h-28 md:w-32 md:h-32 rounded-full border-2 border-neutral-500/25 transition-all duration-300"
+        loading="eager"
+      />
+    </div>
+
+    <h1 class="text-2xl font-bold">{siteConfig.author}</h1>
+    <p class="text-sm opacity-45 mt-1 mb-8">{linksTagline}</p>
+
+    <div class="flex flex-col gap-3 w-full max-w-md px-4">
+      {links.map((link, i) => (
+        <a
+          href={link.href}
+          target={link.href.startsWith('/') ? '_self' : '_blank'}
+          rel={link.href.startsWith('/') ? '' : 'noopener noreferrer'}
+          class="link-btn flex items-center justify-center gap-3 py-3 px-6 rounded-xl bg-neutral-500/10 hover:bg-neutral-500/20 hover:-translate-y-0.5 transition-all duration-200 decoration-none"
+          style={`animation-delay: ${i * 60}ms`}
+        >
+          <i class:list={[link.icon, 'text-lg opacity-80']} />
+          <span class="font-medium">{link.text}</span>
+        </a>
+      ))}
+    </div>
+
+    <p class="mt-10 text-xs opacity-25">{domain}</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .avatar-blur {
+    filter: blur(10px);
+    transform: scale(1.05);
+  }
+
+  .avatar-blur.loaded {
+    filter: blur(0);
+    transform: scale(1);
+  }
+
+  .link-btn {
+    animation: linkFadeIn 0.4s ease-out both;
+  }
+
+  @keyframes linkFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<script>
+  function initBlurLoad() {
+    const img = document.querySelector('.avatar-blur')
+    if (!(img instanceof HTMLImageElement)) {
+      return
+    }
+    const handleLoad = () => img.classList.add('loaded')
+    if (img.complete) {
+      handleLoad()
+      return
+    }
+    img.addEventListener('load', handleLoad, { once: true })
+  }
+
+  initBlurLoad()
+  document.addEventListener('astro:page-load', initBlurLoad)
+</script>

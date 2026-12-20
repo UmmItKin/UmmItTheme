@@ -1,0 +1,255 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import AiCopy from '@/components/AiCopy.astro'
+import LikeButton from '@/components/LikeButton.astro'
+import PasswordPost from '@/components/PasswordPost.astro'
+import ShareButton from '@/components/ShareButton.astro'
+import TableOfContents from '@/components/TableOfContents.astro'
+import ViewCounter from '@/components/ViewCounter.astro'
+import type { CollectionPosts, PostKey } from '@/types'
+import { siteConfig } from '@/config'
+import { getPosts } from '@/utils/posts'
+import { render } from 'astro:content'
+
+interface Props {
+  post: CollectionPosts
+}
+
+export async function createPostPaths(collection: PostKey) {
+  const posts = await getPosts(undefined, collection)
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }))
+}
+
+const { post } = Astro.props
+const { title, image, description, date, lastmod, duration, tag } = post.data
+if (post.data.password && !post.filePath?.endsWith('.md')) {
+  throw new Error(`Password protection supports Markdown (.md) only: ${post.id}`)
+}
+const { Content, headings } = await render(post)
+
+function getOgPath() {
+  if (image?.src) return image.src
+  if (post.collection === 'ctf') return `/og/ctf/${post.id}.png`
+  if (post.collection === 'musings') return `/og/musings/${post.id}.png`
+  if (post.collection === 'research') return `/og/research/${post.id}.png`
+  if (post.collection === 'infosec') return `/og/infosec/${post.id}.png`
+  return `/og/${post.id}.png`
+}
+const ogImage = getOgPath()
+const shareUrl = new URL(Astro.url.pathname, Astro.site).href
+
+const isMd = post.filePath?.endsWith('.md')
+const githubUrl = isMd ? `https://github.com/example/your-site/blob/master/${post.filePath}` : undefined
+const rawUrl = isMd ? `https://raw.githubusercontent.com/example/your-site/master/${post.filePath}` : undefined
+
+function getDate(dateStr: string) {
+  return new Date(dateStr).toISOString()
+}
+
+function getOutdatedInfo(dateStr: string, lastmodStr?: string) {
+  const relevantDate = lastmodStr || dateStr
+  const date = new Date(relevantDate)
+  const now = new Date()
+  const monthsAgo = (now.getTime() - date.getTime()) / (30 * 24 * 60 * 60 * 1000)
+
+  if (monthsAgo < 6) return null
+
+  if (monthsAgo >= 36) {
+    return {
+      icon: 'i-ri-skull-line',
+      color: 'text-red-600',
+      message:
+        'RIP! This article is ancient (3+ years old). The content is probably archaeological material now. Good luck!',
+    }
+  }
+  if (monthsAgo >= 24) {
+    return {
+      icon: 'i-ri-error-warning-line',
+      color: 'text-red-500',
+      message: "Wowah, this article may be useless as it hasn't been updated in over 2 years. XDD",
+    }
+  }
+  if (monthsAgo >= 12) {
+    return {
+      icon: 'i-ri-alert-line',
+      color: 'text-orange-500',
+      message: "Oops, as it hasn't been updated in 1 year, so the content you better to research again.",
+    }
+  }
+
+  return {
+    icon: 'i-ri-alert-line',
+    color: 'text-yellow-500',
+    message: "The article may be outdated as it hasn't been updated in over six months.",
+  }
+}
+---
+
+<BaseLayout title={title} description={description} image={{ src: ogImage, alt: title }} pageType="article">
+  <div class="mb-6">
+    <button
+      onclick="history.back()"
+      class="inline-flex items-center gap-2 text-sm opacity-60 hover:opacity-100 transition-opacity duration-200 cursor-pointer bg-transparent border-0 p-0"
+    >
+      <span class="font-mono">&gt; z ../</span>
+    </button>
+  </div>
+  <article class="prose">
+    <h1>{title}</h1>
+    <p class="op-50 mb-2">
+      {date && <time datetime={getDate(date)}>{date}</time>}
+      {lastmod && <span class="op-70"> · Updated: {lastmod}</span>}
+      {duration && <span> · {duration}</span>}
+      {tag && <span> · {tag}</span>}
+    </p>
+    {githubUrl && (
+      <p class="op-50 text-sm mb-2 -mt-1">
+        <a class="prose-link inline-flex items-center gap-1" href={githubUrl} target="_blank" rel="noopener noreferrer">
+          <i class="i-simple-icons-github" /> Source
+        </a>
+      </p>
+    )}
+    <div class="not-prose flex items-center gap-3 -ml-2 mb-6">
+      <LikeButton slug={post.id} />
+      <ViewCounter slug={post.id} />
+    </div>
+    {(() => {
+      const outdatedInfo = post.collection === 'blog' ? getOutdatedInfo(date, lastmod) : null
+      return (
+        outdatedInfo && (
+          <p class="op-60 text-sm flex items-center gap-1 mt-2">
+            <i class:list={[outdatedInfo.icon, outdatedInfo.color]} />
+            <span>{outdatedInfo.message}</span>
+          </p>
+        )
+      )
+    })()}
+    {image && (
+      <p>
+        <img width="640" height="360" src={image.src} alt={image.alt || ''} />
+      </p>
+    )}
+    {post.data.password ? (
+      <PasswordPost password={post.data.password}>
+        <TableOfContents headings={headings} />
+        <Content />
+      </PasswordPost>
+    ) : (
+      <>
+        <TableOfContents headings={headings} />
+        <Content />
+      </>
+    )}
+    {rawUrl && !post.data.password && (
+      <AiCopy rawUrl={rawUrl} title={title} author={siteConfig.author} date={date} description={description} />
+    )}
+  </article>
+  <div class="mt-8 pt-6 border-t border-neutral-800 -ml-3">
+    <ShareButton title={title} url={shareUrl} />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  article.prose img {
+    filter: blur(10px);
+    transform: scale(1.02);
+    transition:
+      filter 0.5s ease,
+      transform 0.5s ease;
+  }
+  article.prose img.loaded {
+    filter: blur(0);
+    transform: scale(1);
+  }
+  /* Carousel: images on consecutive lines (no blank line between) share one <p>. */
+  article.prose p:has(> img ~ img) {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  article.prose p:has(> img ~ img)::-webkit-scrollbar {
+    display: none;
+  }
+  article.prose figure {
+    margin: 1.5rem 0;
+  }
+  article.prose figcaption {
+    margin-top: 0.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: #888;
+  }
+  article.prose p:has(> img ~ img) > img {
+    flex: 0 0 100%;
+    min-width: 0;
+    height: auto;
+    object-fit: contain;
+    scroll-snap-align: center;
+  }
+  .carousel-view {
+    position: relative;
+  }
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .carousel-dots button {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: #555;
+    cursor: pointer;
+  }
+  .carousel-dots button.on {
+    background: #ddd;
+  }
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #fff;
+    background: rgb(0 0 0 / 0.55);
+    cursor: pointer;
+  }
+  .carousel-btn {
+    right: 0.5rem;
+  }
+</style>
+
+<script>
+  import { initImages } from '@/utils/carousel'
+
+  function initPostBlur() {
+    document.querySelectorAll('article.prose img').forEach((img) => {
+      if (!(img instanceof HTMLImageElement)) {
+        return
+      }
+      const done = () => img.classList.add('loaded')
+      if (img.complete && img.naturalWidth > 0) {
+        done()
+        return
+      }
+      img.addEventListener('load', done, { once: true })
+      img.addEventListener('error', done, { once: true })
+    })
+  }
+  function initPost() {
+    initPostBlur()
+    initImages()
+  }
+  initPost()
+  document.addEventListener('astro:page-load', initPost)
+  document.addEventListener('post:unlocked', initPost)
+</script>

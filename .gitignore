@@ -1,0 +1,12 @@
+dist
+node_modules
+.astro
+.DS_Store
+.env
+.env.*
+.eslintcache
+*.log
+.opencode
+.codegraph/
+
+graphify-out/

@@ -1,0 +1,46 @@
+---
+import { ClientRouter } from 'astro:transitions'
+import BaseHead from '@/components/BaseHead.astro'
+import Header from '@/components/Header.vue'
+import Footer from '@/components/Footer.astro'
+import ScrollToTop from '@/components/ScrollToTop.vue'
+import DeadManSwitch from '@/components/DeadManSwitch.vue'
+import { Content as DeadManMessage } from '@/components/dead-man-message.md'
+import { deadManSwitch } from '@/config/app-config'
+
+const { title, description, image, pageType } = Astro.props
+
+const buildTime = Date.now()
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <BaseHead title={title} description={description} image={image} pageType={pageType} />
+    <ClientRouter fallback="swap" />
+  </head>
+  <body class="bg-main text-main min-h-screen font-sans w-full bg-dot relative">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-999 focus:top-4 focus:left-4 focus:px-4 focus:py-2 focus:bg-main focus:text-link focus:rounded"
+    >
+      Skip to main content
+    </a>
+    <Header client:idle transition:persist />
+    <main id="main-content" class="grow max-w-3xl mx-auto pt-10 pb-16 px-6 relative" transition:animate="none">
+      <slot />
+      <ScrollToTop client:idle />
+      {deadManSwitch.enabled && (
+        <DeadManSwitch
+          client:only="vue"
+          buildTime={buildTime}
+          preview={deadManSwitch.preview}
+          days={deadManSwitch.days}
+        >
+          <DeadManMessage />
+        </DeadManSwitch>
+      )}
+      <Footer transition:persist />
+    </main>
+  </body>
+</html>

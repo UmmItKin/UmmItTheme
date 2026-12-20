@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import type { CollectionPages } from '@/types'
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages')
+  return pages.map((page) => {
+    return {
+      params: { slug: page.id },
+      props: { page },
+    }
+  })
+}
+
+type Props = { page: CollectionPages }
+
+const { page } = Astro.props
+const { title, description, image } = page.data
+const generatedOgImages: Record<string, string> = {
+  'md-style': '/og/md-style.png',
+  'posts-props': '/og/posts-props.png',
+}
+const ogImage = image ?? (generatedOgImages[page.id] ? { src: generatedOgImages[page.id], alt: title } : undefined)
+
+const { Content } = await render(page)
+---
+
+<BaseLayout title={title} description={description} image={ogImage}>
+  <article class="prose">
+    <h1>{title}</h1>
+    {image && (
+      <p>
+        <img width="640" height="360" src={image.src} alt={image.alt || ''} />
+      </p>
+    )}
+    <Content />
+  </article>
+</BaseLayout>
