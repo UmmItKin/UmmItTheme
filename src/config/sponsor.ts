@@ -6,7 +6,7 @@ export const sponsor: SponsorConfig = {
   links: [
     {
       platform: 'GitHub Sponsors',
-      href: 'https://github.com/sponsors/example',
+      href: 'https://github.com/sponsors',
       icon: 'i-ri-github-fill',
       hoverColor: '#f472b6',
     },

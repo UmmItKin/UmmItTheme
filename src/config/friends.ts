@@ -6,7 +6,7 @@ export const friends: FriendEntry[] = [
     name: 'Friend Name',
     image: '/avatar.png',
     url: 'https://example.com',
-    github: 'https://github.com/example',
+    github: 'https://github.com',
     tooltip: 'Optional hover text',
   },
 ]

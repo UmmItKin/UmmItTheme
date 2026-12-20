@@ -17,22 +17,23 @@ export const siteConfig = {
   avatar: '/avatar.png',
   siteStartedAt: '2026-01-01T00:00:00+0000',
   preconnect: [] as string[],
+  // Placeholder links go to each site's root. Replace them with your profile URLs.
   socialLinks: [
     {
       text: 'GitHub',
-      href: 'https://github.com/example',
+      href: 'https://github.com',
       icon: 'i-simple-icons-github',
       header: 'i-ri-github-line',
     },
     {
       text: 'Twitter',
-      href: 'https://twitter.com/example',
+      href: 'https://twitter.com',
       icon: 'i-simple-icons-x',
       header: 'i-ri-twitter-x-line',
     },
     {
       text: 'Youtube',
-      href: 'https://www.youtube.com/@example',
+      href: 'https://www.youtube.com',
       icon: 'i-simple-icons-youtube',
     },
   ] as SocialLink[],

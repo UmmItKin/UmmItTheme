@@ -5,7 +5,7 @@ export const linksTagline = 'Your tagline · Topic · Topic'
 export const links: LinkEntry[] = [
   {
     text: 'GitHub',
-    href: 'https://github.com/example',
+    href: 'https://github.com',
     icon: 'i-simple-icons-github',
   },
   {
