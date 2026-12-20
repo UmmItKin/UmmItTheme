@@ -4,7 +4,7 @@ import { parse } from 'yaml'
 import rawConfig from '../../config.yaml?raw'
 
 interface AppConfig {
-  deadManSwitch?: { enabled?: boolean, preview?: boolean, days?: number }
+  deadManSwitch?: { enabled?: boolean, preview?: boolean, days?: number, title?: string, message?: string, button?: string }
 }
 
 const raw = (parse(rawConfig) ?? {}) as AppConfig
@@ -13,4 +13,7 @@ export const deadManSwitch = {
   enabled: Boolean(raw.deadManSwitch?.enabled),
   preview: Boolean(raw.deadManSwitch?.preview),
   days: Number(raw.deadManSwitch?.days) || 30,
+  title: raw.deadManSwitch?.title || 'Site not updated',
+  message: raw.deadManSwitch?.message || 'This website has not been updated for many days.',
+  button: raw.deadManSwitch?.button || 'Got it',
 }

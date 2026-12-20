@@ -207,13 +207,20 @@ password: 'a-long-unique-passphrase'
 
 ### Stale site notice
 
-Set `deadManSwitch.enabled` in `config.yaml` and edit the message in `src/components/dead-man-message.md`. The key keeps its old name, `deadManSwitch`, so existing configs still work.
+Everything is in `config.yaml`: turn it on, set the number of days, and change the title, the message and the button text. A blank line in the message starts a new paragraph. Set `preview: true` to see the popup right away. The key keeps its old name, `deadManSwitch`, so existing configs still work.
 
 ```yaml
 # config.yaml
 deadManSwitch:
   enabled: true
+  preview: false # true shows the popup now, ignoring the day threshold
   days: 50 # show the notice after this many days without a rebuild
+  title: Site not updated
+  message: |
+    This website has not been updated for many days.
+
+    Some of the content may be out of date.
+  button: Got it
 ```
 
 ## Deployment

@@ -8,3 +8,9 @@ deadManSwitch:
   enabled: false # turn the whole feature on or off
   preview: false # force the notice to show now, ignoring the day threshold
   days: 50 # show once the site has not been rebuilt for this many days
+  title: Site not updated # heading of the popup
+  message: | # plain text, a blank line starts a new paragraph
+    This website has not been updated for many days.
+
+    Some of the content may be out of date.
+  button: Got it # label of the close button

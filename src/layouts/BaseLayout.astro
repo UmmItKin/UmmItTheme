@@ -5,7 +5,6 @@ import Header from '@/components/Header.vue'
 import Footer from '@/components/Footer.astro'
 import ScrollToTop from '@/components/ScrollToTop.vue'
 import DeadManSwitch from '@/components/DeadManSwitch.vue'
-import { Content as DeadManMessage } from '@/components/dead-man-message.md'
 import { deadManSwitch } from '@/config/app-config'
 
 const { title, description, image, pageType } = Astro.props
@@ -36,9 +35,10 @@ const buildTime = Date.now()
           buildTime={buildTime}
           preview={deadManSwitch.preview}
           days={deadManSwitch.days}
-        >
-          <DeadManMessage />
-        </DeadManSwitch>
+          title={deadManSwitch.title}
+          message={deadManSwitch.message}
+          button={deadManSwitch.button}
+        />
       )}
       <Footer transition:persist />
     </main>
