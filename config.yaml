@@ -1,8 +1,9 @@
 # Site configuration. Edit this file to toggle features; no code changes needed.
 # In `bun dev` changes hot-reload. A production build must be rebuilt to apply.
 
-# Dead Man's Switch — a farewell notice that appears when the site has not been
-# rebuilt for `days` days.
+# Stale site notice — a popup saying the website has not been updated, shown when
+# the site has not been rebuilt for `days` days. The key keeps its old name,
+# `deadManSwitch`, so existing configs still work.
 deadManSwitch:
   enabled: false # turn the whole feature on or off
   preview: false # force the notice to show now, ignoring the day threshold

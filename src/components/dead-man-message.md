@@ -1,4 +1,3 @@
-This is an automatically triggered **Dead Man's Switch** notice.
+**This website has not been updated for many days.**
 
-This site has not been rebuilt for more than the configured number of days.
-Edit this message in `src/components/dead-man-message.md`, or turn the feature off in `config.yaml`.
+Some of the content may be out of date.

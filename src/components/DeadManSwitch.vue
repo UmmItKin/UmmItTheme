@@ -63,7 +63,7 @@ function dismiss() {
           <div class="flex items-center gap-3 mb-5 text-red-500">
             <div class="i-ri-error-warning-line text-3xl" />
             <h2 class="text-xl font-bold tracking-wide m-0">
-              Hidden Flag - Automated Notice
+              Site not updated
             </h2>
           </div>
 
@@ -80,7 +80,7 @@ function dismiss() {
               class="px-5 py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-lg transition-colors text-sm font-medium cursor-pointer"
               @click="dismiss"
             >
-              See you :(
+              Got it
             </button>
           </div>
         </div>

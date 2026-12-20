@@ -36,9 +36,9 @@ Friends, gear, links, projects, certs and video.
 
 RSS, sitemap, share dialog, table of contents and image carousel.
 
-### Dead Man's Switch
+### Stale site notice
 
-An optional notice toggled in `config.yaml`. Off by default.
+An optional popup that says the website has not been updated for many days. It appears once the site has not been rebuilt for a set number of days, and `config.yaml` turns it on or off. Off by default.
 
 ### Fonts
 
@@ -205,9 +205,9 @@ password: 'a-long-unique-passphrase'
 ---
 ```
 
-### Dead Man's Switch
+### Stale site notice
 
-Set `deadManSwitch.enabled` in `config.yaml` and edit `src/components/dead-man-message.md`.
+Set `deadManSwitch.enabled` in `config.yaml` and edit the message in `src/components/dead-man-message.md`. The key keeps its old name, `deadManSwitch`, so existing configs still work.
 
 ```yaml
 # config.yaml
